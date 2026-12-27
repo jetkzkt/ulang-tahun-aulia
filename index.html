@@ -179,5 +179,19 @@ document.querySelectorAll('.c').forEach(c=>c.click());show();}
 };
 })();
 </script>
+<!-- galeri foto -->
+<style>
+#foto img{width:80%;max-width:300px;background:#fff;padding:10px 10px 40px;margin:10px;box-shadow:0 8px 20px #0003;transform:rotate(-3deg)}
+#foto img:nth-of-type(even){transform:rotate(3deg)}
+</style>
+<section id="foto">
+<h2>Kenangan kita 📸</h2>
+<img src="foto1.jpg" alt="Foto kenangan 1">
+<img src="foto2.jpg" alt="Foto kenangan 2">
+<img src="foto3.jpg" alt="Foto kenangan 3">
+<img src="9ea71f6b-295e-4a6d-8412-e44db1c7919d.jpeg" alt="Foto kenangan 4">
+<img src="foto5.jpg" alt="Foto kenangan 5">
+</section>
+<script>document.querySelector('#surat').after(document.querySelector('#foto'));</script>
 </body>
 </html>
