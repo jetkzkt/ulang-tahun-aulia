@@ -122,5 +122,62 @@ button:active{transform:translateY(4px);box-shadow:0 1px 0 #7d1644}
 </style>
 <div class="scene" id="scene"><div class="cube"><div>Happy</div><div>Birthday</div><div>Aulia</div><div>💗</div><div>🌷</div><div>🎂</div></div></div>
 <script>document.querySelector('#home').after(document.querySelector('#scene'));</script>
+<!-- efek kejutan -->
+<style>
+#gate{position:fixed;inset:0;z-index:20;background:#4a1f35;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px}
+#gate b{font:42px 'Gochi Hand',cursive;line-height:1.2}
+#gate span{font-size:90px;animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none}
+</style>
+<div id="gate"><span>💌</span><b>Ada kejutan untuk Aulia</b><p>Besarkan volume HP kamu</p><button id="open">Buka kejutannya</button></div>
+<canvas id="fx"></canvas>
+<script>
+(()=>{
+const cv=document.getElementById('fx'),g=cv.getContext('2d');
+let bits=[],ac;
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();addEventListener('resize',size);
+function boom(x,y,n=70){
+const h=Math.random()*360;
+for(let i=0;i<n;i++){const a=Math.random()*7,v=Math.random()*6+1;
+bits.push({x,y,dx:Math.cos(a)*v,dy:Math.sin(a)*v,t:80,c:`hsl(${h+Math.random()*60},95%,60%)`,s:i%9?0:1});}
+}
+(function draw(){
+g.clearRect(0,0,cv.width,cv.height);
+bits=bits.filter(p=>p.t-->0);
+for(const p of bits){p.x+=p.dx;p.y+=p.dy;p.dy+=.08;p.dx*=.98;g.globalAlpha=p.t/80;g.fillStyle=p.c;
+if(p.s){g.font='20px sans-serif';g.fillText('💗',p.x,p.y)}else g.fillRect(p.x,p.y,5,5);}
+requestAnimationFrame(draw);
+})();
+const show=()=>{for(let i=0;i<8;i++)setTimeout(()=>boom(Math.random()*cv.width,Math.random()*cv.height*.6),i*350)};
+function song(){
+ac=ac||new AudioContext();let t=ac.currentTime+.1;
+const N={G:392,A:440,B:494,C:523,D:587,E:659,F:698,H:784};
+'G.5 G.5 A1 G1 C1 B2 G.5 G.5 A1 G1 D1 C2 G.5 G.5 H1 E1 C1 B1 A2 F.5 F.5 E1 C1 D1 C2'.split(' ').forEach(n=>{
+const d=parseFloat(n.slice(1))*.45,o=ac.createOscillator(),v=ac.createGain();
+o.type='triangle';o.frequency.value=N[n[0]];
+v.gain.setValueAtTime(.25,t);v.gain.exponentialRampToValueAtTime(.001,t+d);
+o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d);t+=d;});
+}
+document.getElementById('open').onclick=()=>{document.getElementById('gate').remove();song();show()};
+addEventListener('click',e=>{if(e.clientX||e.clientY)boom(e.clientX,e.clientY,18)});
+const mic=document.createElement('button');mic.textContent='🎤 Tiup pakai mikrofon';
+const wish=document.getElementById('wish');wish.before(document.createElement('br'),mic);
+mic.onclick=async()=>{
+try{
+const s=await navigator.mediaDevices.getUserMedia({audio:true});
+ac=ac||new AudioContext();await ac.resume();
+const an=ac.createAnalyser();ac.createMediaStreamSource(s).connect(an);
+const d=new Uint8Array(an.fftSize);wish.textContent='Sekarang tiup yang kencang…';
+const id=setInterval(()=>{
+an.getByteTimeDomainData(d);
+if(Math.sqrt(d.reduce((a,v)=>a+(v-128)**2,0)/d.length)>30){
+clearInterval(id);s.getTracks().forEach(k=>k.stop());
+document.querySelectorAll('.c').forEach(c=>c.click());show();}
+},100);
+}catch(e){wish.textContent='Mikrofon tidak bisa dipakai. Ketuk lilinnya saja, ya.'}
+};
+})();
+</script>
 </body>
 </html>
