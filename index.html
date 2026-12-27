@@ -26,4 +26,79 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--ink)}
 .c.off::before{display:none}
 .top{height:34px;background:#fff;border-radius:18px 18px 0 0}
 .base{height:80px;background:var(--pink);border-radius:0 0 14px 14px}
-details{background:var(--card);border-radius:14px;padding:14px 18px;margin:10px
+details{background:var(--card);border-radius:14px;padding:14px 18px;margin:10px 0;text-align:left}
+summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<nav><a href="#home">🏠 Beranda</a><a href="#surat">💌 Surat</a><a href="#lilin">🎂 Kue</a><a href="#alasan">🌷 Alasan</a><a href="#hadiah">🎁 Hadiah</a><a href="#game">🎮 Game</a></nav>
+
+<section id="home">
+<p>🌷 ✨ 🌷</p>
+<h1>Happy Birthday,<br>Aulia Salsabila</h1>
+<p>Hari spesial untuk seseorang yang istimewa 💗</p>
+</section>
+
+<section id="surat">
+<h2>Sedikit pesan untuk Aulia</h2>
+<div class="box">
+<p>Selamat ulang tahun, Aulia! 🎂</p>
+<p>Semoga di usia yang baru ini, hal-hal baik semakin dekat denganmu. Semoga setiap langkahmu dimudahkan, cita-citamu satu per satu tercapai, dan kamu selalu dikelilingi orang-orang yang tulus menyayangimu.</p>
+<p>Terima kasih sudah menjadi seseorang yang begitu berarti. Tetap jadi Aulia yang ceria, kuat, dan selalu punya alasan untuk tersenyum. Jangan lupa bahagia, ya. Kamu pantas mendapatkan banyak hal baik.</p>
+<p>Semoga hari ini dipenuhi senyum, kejutan kecil, dan kenangan indah. Sekali lagi, selamat ulang tahun! 💗</p>
+</div>
+</section>
+
+<section id="lilin">
+<h2>Tiup lilinnya, Sayang</h2>
+<p>Buat satu permintaan, lalu ketuk tiap lilin.</p>
+<div class="cake">
+<div class="candles"><button class="c" aria-label="Lilin 1"></button><button class="c" aria-label="Lilin 2"></button><button class="c" aria-label="Lilin 3"></button></div>
+<div class="top"></div><div class="base"></div>
+</div>
+<div class="out" id="wish" aria-live="polite"></div>
+</section>
+
+<section id="alasan">
+<h2>Kenapa kamu istimewa</h2>
+<details><summary>Senyummu 😊</summary>Hari yang biasa jadi terasa lebih baik.</details>
+<details><summary>Caramu peduli 🤍</summary>Hal kecil darimu selalu terasa besar buatku.</details>
+<details><summary>Kamu apa adanya 🌸</summary>Nggak perlu jadi orang lain. Aku sayang kamu yang ini.</details>
+</section>
+
+<section id="hadiah">
+<h2>Pilih hadiah kejutan</h2>
+<button data-g="Voucher traktiran makanan favoritmu 🍜">🎀 Kotak pertama</button>
+<button data-g="Voucher satu hari jalan-jalan berdua, kamu yang pilih tempatnya 🌿">🌷 Kotak kedua</button>
+<button data-g="Voucher didengerin cerita sepuasnya tanpa dipotong 💗">⭐ Kotak ketiga</button>
+<div class="out" id="gift" aria-live="polite"></div>
+</section>
+
+<section id="game">
+<h2>Tebak pilihan</h2>
+<p>Kalau bisa memilih suasana ulang tahun, Aulia lebih suka...</p>
+<button data-a="Siap, kita ramaikan! 🎉">Pesta ramai</button>
+<button data-a="Manis. Aku bawa kuenya 🍰">Momen sederhana bersama orang terdekat</button>
+<button data-a="Ayo, tentukan tujuannya! 🌿">Jalan-jalan dan coba hal baru</button>
+<div class="out" id="ans" aria-live="polite"></div>
+</section>
+
+<section>
+<h2>Satu lagi...</h2>
+<button id="love">Buka pesan terakhir 💌</button>
+<div class="out" id="last" aria-live="polite"></div>
+<p>🌸 Have a lovely birthday! 🌸</p>
+</section>
+
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.c').forEach(c=>c.onclick=()=>{
+c.classList.add('off');
+if(document.querySelectorAll('.c.off').length===3)$('#wish').textContent='Yeay! Semoga semua permintaanmu terkabul ✨';
+});
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>$('#gift').textContent=b.dataset.g);
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>$('#ans').textContent=b.dataset.a);
+$('#love').onclick=()=>$('#last').textContent='Aku sayang kamu, Aulia. Semoga aku bisa terus menemani ulang tahunmu yang berikutnya. 💗';
+</script>
+</body>
+</html>
