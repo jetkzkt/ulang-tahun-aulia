@@ -100,5 +100,27 @@ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>$('#gift').textCo
 document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>$('#ans').textContent=b.dataset.a);
 $('#love').onclick=()=>$('#last').textContent='Aku sayang kamu, Aulia. Semoga aku bisa terus menemani ulang tahunmu yang berikutnya. 💗';
 </script>
+<!-- efek 3D -->
+<style>
+.scene{perspective:700px;height:260px;display:grid;place-items:center}
+.cube{width:150px;height:150px;position:relative;transform-style:preserve-3d;animation:spin 12s linear infinite}
+.cube div{position:absolute;inset:0;display:grid;place-items:center;background:#c2286a;color:#fff;border:3px solid #fff;border-radius:12px;font:30px 'Gochi Hand',cursive;line-height:1.2;backface-visibility:hidden}
+.cube div:nth-child(1){transform:translateZ(75px)}
+.cube div:nth-child(2){transform:rotateY(90deg) translateZ(75px)}
+.cube div:nth-child(3){transform:rotateY(180deg) translateZ(75px)}
+.cube div:nth-child(4){transform:rotateY(-90deg) translateZ(75px)}
+.cube div:nth-child(5){transform:rotateX(90deg) translateZ(75px)}
+.cube div:nth-child(6){transform:rotateX(-90deg) translateZ(75px)}
+@keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.top{height:54px;border-radius:50%;position:relative;z-index:1;margin-bottom:-27px;box-shadow:inset 0 -8px 0 #ffd3e2}
+.base{height:105px;border-radius:0 0 50% 50%/0 0 27px 27px;background:linear-gradient(90deg,#8f1b4e,#e0488a 45%,#8f1b4e)}
+h1{text-shadow:1px 1px 0 #f08ab4,2px 2px 0 #e56f9f,3px 3px 0 #d9588c,5px 8px 12px #0003}
+button{box-shadow:0 5px 0 #7d1644}
+button.c{box-shadow:none}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #7d1644}
+@media (prefers-reduced-motion:reduce){.cube{animation:none;transform:rotateX(-20deg) rotateY(-30deg)}}
+</style>
+<div class="scene" id="scene"><div class="cube"><div>Happy</div><div>Birthday</div><div>Aulia</div><div>💗</div><div>🌷</div><div>🎂</div></div></div>
+<script>document.querySelector('#home').after(document.querySelector('#scene'));</script>
 </body>
 </html>
